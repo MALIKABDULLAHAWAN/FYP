@@ -23,14 +23,14 @@ A Django REST API backend for the Dhyan therapy platform with advanced voice ass
 
 ### Prerequisites
 - Python 3.11+
-- PostgreSQL (optional, uses SQLite by default)
+- PostgreSQL, or set `USE_SQLITE=1` for local development
 - Groq API key
 
 ### Setup
 ```bash
 # Clone repository
-git clone https://github.com/yourusername/dhyan-voice-assistant-backend.git
-cd dhyan-voice-assistant-backend
+git clone https://github.com/MALIKABDULLAHAWAN/FYP.git
+cd FYP/Backend
 
 # Create virtual environment
 python -m venv venv
@@ -40,8 +40,8 @@ source venv/bin/activate  # On Windows: venv\Scripts\activate
 pip install -r requirements.txt
 
 # Set environment variables
-cp .env.production .env
-# Edit .env with your values
+export USE_SQLITE=1 DJANGO_DEBUG=1
+export GROQ_API_KEY=your-key   # needed for voice and AI features
 
 # Run migrations
 python manage.py migrate

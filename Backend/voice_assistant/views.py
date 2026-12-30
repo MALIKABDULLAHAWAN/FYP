@@ -29,7 +29,11 @@ def get_groq_client():
             groq_client = Groq(api_key=api_key)
     return groq_client
 
-pygame.mixer.init(frequency=44100, size=-16, channels=2, buffer=512)
+try:
+    pygame.mixer.init(frequency=44100, size=-16, channels=2, buffer=512)
+except pygame.error:
+    # No audio device (a server or container): run without local playback
+    pass
 
 SYSTEM_MESSAGE_EN = {
     "role": "system",

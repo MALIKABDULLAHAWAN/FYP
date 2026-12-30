@@ -39,7 +39,11 @@ CORS(app)
 
 client = Groq(api_key=os.getenv("GROQ_API_KEY"))
 
-pygame.mixer.init(frequency=44100, size=-16, channels=2, buffer=512)
+try:
+    pygame.mixer.init(frequency=44100, size=-16, channels=2, buffer=512)
+except pygame.error:
+    # No audio device (a server or container): run without local playback
+    pass
 
 SYSTEM_MESSAGE = {
     "role": "system",

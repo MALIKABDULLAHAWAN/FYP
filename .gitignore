@@ -50,3 +50,7 @@ Thumbs.db
 .kiro/
 .deepeval/
 scratch/
+
+# Test coverage and logs
+frontend/coverage/
+*_log.txt

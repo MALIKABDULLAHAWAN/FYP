@@ -1,72 +1,55 @@
-# 🧠 DHYAN — AI-Powered Pediatric Therapy & Learning Platform
+# Dhyan: therapy and learning games for children
 
-**DHYAN** is a state-of-the-art, adaptive therapy ecosystem designed to bridge the gap between clinical ABA therapy and engaging, gamified learning. It empowers children with developmental needs through immersive 3D interactions, persistent AI companionship, and real-time clinical intelligence.
+Dhyan is a web app of therapy and learning games for children with developmental needs, with a therapist-facing side for following their progress. It was built as a final year project.
 
----
+## What is in it
 
-## 💎 Premium Features (Apotheosis Edition)
+- **Games:** matching, memory, shapes, colours, animal sounds, problem solving, story and scene description, and emotion games.
+- **Camera-based games:** two games read facial expressions with [face-api.js](https://github.com/justadudewhohacks/face-api.js); one also tracks hand gestures with MediaPipe Hands. Camera frames are processed in the browser.
+- **Voice and AI features:** a voice assistant (Aura) and content generation run through the Django backend using Groq's API, with English and Urdu responses.
+- **Progress:** sessions, rewards (a sticker book and daily missions) and progress charts.
+- **Backend:** accounts and roles, patient records, consent and audit logging.
 
-### 🤖 Dhyan: The Persistent AI Companion
-*   **Global Presence**: Dhyan resides within the `TherapyFlow`, guiding children from the welcome screen to the final reward.
-*   **Intelligent Encouragement**: Uses specialized speech synthesis with adaptive pitch and rate to provide a "Gentle & Professional" voice.
-*   **Prompt Handoff**: Seamlessly transitions between therapeutic prompts and motivational coaching.
+## Stack
 
-### 🎮 The Magical Activities Suite
-*   **15+ High-Fidelity Games**: Including Physics-based Drag-and-Drop, Object Discovery with Magnifying Glass, and AI-Powered Speech Sparkles.
-*   **Glassmorphic UI**: A premium visual design language inspired by modern aesthetics, featuring ambient particles, floating orbs, and blurred backgrounds.
-*   **Session Persistence**: Advanced state recovery ensures children never lose progress, even during browser refreshes.
+React 19, Vite, Framer Motion, Recharts on the front end. Django 5, Django REST Framework, JWT and PostgreSQL (SQLite for local use) on the back end.
 
-### 📖 The 3D Sticker Book & Missions
-*   **Tangible Rewards**: A physical-book experience using 3D CSS transforms and rare shimmer effects for achievement stickers.
-*   **Daily Mission Engine**: Encourages consistent engagement through randomized daily goals (e.g., "Find 10 Animals").
-*   **Golden Synthesis**: A secret, high-tier reward for completing all daily missions.
+## Run it locally
 
-### 📈 Clinical Intelligence Console
-*   **Radar Analytics**: Visualize Cognitive, Social, and Motor progress via interactive multi-axis charts.
-*   **AI Clinical Feedback**: Automatically generates detailed observations on speech latency, articulation, and vocabulary growth.
-*   **Longitudinal Trends**: Monitor a child's therapeutic journey across weeks and months.
+You need Python 3.11 or 3.12 and Node.js 20 or newer. A Groq API key is needed for the voice and AI features.
 
----
-
-## 🏗️ Technical Architecture
-
-| Layer | Technology | Role |
-|-------|-----------|------|
-| **Core** | React 19 + Vite | High-performance reactive UI |
-| **Physics** | Framer Motion | Fluid, physics-based interactions |
-| **State** | React Hooks + Context | Global Child & Auth management |
-| **Audio** | Web Audio API / Synth | Custom ASMR audio feedback system |
-| **Optimization** | React.lazy / Suspense | Dynamic code splitting & bundle optimization |
-| **Backend** | Django + DRF | Secure, HIPA-ready clinical data storage |
-| **AI Vision** | Groq / Whisper | High-accuracy speech and image validation |
-
----
-
-## 📁 System Walkthrough
-```
-DHYAN-FYP/
-├── Backend/                  # Clinical Data Layer & AI Services
-├── frontend/                 # High-Fidelity Experience Layer
-│   ├── src/
-│   │   ├── services/         # MissionService, AudioFeedback, VisualEffects
-│   │   ├── components/       # StickerBook, AICompanion, GlassmorphicUI
-│   │   └── pages/games/      # High-fidelity therapeutic modules
+```bash
+git clone https://github.com/MALIKABDULLAHAWAN/FYP.git
+cd FYP/Backend
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+export USE_SQLITE=1 DJANGO_DEBUG=1
+export GROQ_API_KEY=your-key
+python manage.py migrate
+python manage.py seed_roles
+python manage.py seed_scenarios
+python manage.py runserver
 ```
 
----
+In a second terminal:
 
-## 🚀 Getting Started
+```bash
+cd FYP/frontend
+npm ci
+npm run dev
+```
 
-1. **Clone & Install**: Follow the instructions in the `Getting Started` section below.
-2. **Clinical Seeding**: Run `python manage.py seed_clinical_assets` to populate the library with verified therapy imagery.
-3. **Launch**: Use `npm run dev` to experience the platform at its peak.
+`docker-compose.yml` and [DEVOPS.md](DEVOPS.md) cover the container setup.
 
----
+## Tests
 
-## 🛡️ Clinical Compliance
-DHYAN is built with a focus on data privacy and professional accountability, featuring full audit logging and role-based consent management.
+`npm test` in `frontend/` runs the Jest suite. It is not fully passing yet.
 
----
+## Privacy
 
-### **Experience the Future of Pediatric Therapy.**
-Developed by [Malik Abdullah Awan](https://github.com/MalikAbdullahAwan).
+Face and hand analysis happens on the device. Voice and text sent to the assistant go to Groq's API. This is a student project and has not been assessed for HIPAA or other clinical compliance.
+
+## Author
+
+[Malik Abdullah Awan](https://github.com/MALIKABDULLAHAWAN)
